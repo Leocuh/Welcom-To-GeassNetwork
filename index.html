@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeassNetwork</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Orbitron:wght@700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  /* Arka plan */
+  body {
+    margin: 0;
+    padding: 0;
+    background: url('https://i.ibb.co/placeholder-lelouch.png') no-repeat center center fixed;
+    background-size: cover;
+    filter: blur(3px) brightness(0.5);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Overlay içerik */
+  .overlay {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px;
+  }
+
+  /* Başlık */
+  .header {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    color: #FFD700;
+    font-size: 3em;
+    margin-bottom: 50px;
+    animation: fadeIn 2s ease-in;
+  }
+
+  @keyframes fadeIn {
+    0% {opacity: 0;}
+    100% {opacity: 1;}
+  }
+
+  /* Geass Gözü */
+  .geass-eye {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 80px;
+    height: 80px;
+    background: url('https://i.ibb.co/0yFg8vM/geass-eye.png') no-repeat center/contain;
+    opacity: 0.8;
+    transition: all 0.3s ease-in-out;
+    animation: blink 1.5s infinite;
+    z-index: 2;
+  }
+
+  @keyframes blink {
+    0%, 80%, 100% {opacity: 0.8;}
+    40% {opacity: 1;}
+  }
+
+  .geass-eye.hover {
+    transform: scale(1.2);
+    opacity: 1;
+    filter: drop-shadow(0 0 15px #FF0000);
+  }
+
+  /* Sosyal medya butonları */
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .link-btn {
+    position: relative;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    font-size: 1.5em;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 30px;
+    border: 2px solid #FFD700;
+    border-radius: 12px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .link-btn:hover {
+    color: #FFD700;
+    box-shadow: 0 0 15px #FFD700;
+  }
+
+  /* Alt yazılar */
+  .alt-text {
+    font-family: 'Share Tech Mono', monospace;
+    color: #fff;
+    display: inline-block;
+    transform: rotate(-15deg);
+    font-size: 0.9em;
+    margin-top: 5px;
+  }
+
+  .alt-text span {
+    opacity: 0.2;
+    animation: shine 1.5s infinite;
+    display: inline-block;
+  }
+
+  /* Harf gecikmeleri */
+  .alt-text span:nth-child(1) { animation-delay: 0s; }
+  .alt-text span:nth-child(2) { animation-delay: 0.1s; }
+  .alt-text span:nth-child(3) { animation-delay: 0.2s; }
+  .alt-text span:nth-child(4) { animation-delay: 0.3s; }
+  .alt-text span:nth-child(5) { animation-delay: 0.4s; }
+  .alt-text span:nth-child(6) { animation-delay: 0.5s; }
+  .alt-text span:nth-child(7) { animation-delay: 0.6s; }
+  .alt-text span:nth-child(8) { animation-delay: 0.7s; }
+  .alt-text span:nth-child(9) { animation-delay: 0.8s; }
+  .alt-text span:nth-child(10) { animation-delay: 0.9s; }
+
+  @keyframes shine {
+    0%, 80%, 100% { opacity: 0.2; }
+    40% { opacity: 1; }
+  }
+
+  /* Responsive */
+  @media screen and (max-width: 768px) {
+    .header { font-size: 2em; }
+    .link-btn { font-size: 1.2em; padding: 12px 25px; }
+    .alt-text { font-size: 0.8em; }
+    .geass-eye { width: 60px; height: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay">
+  <div class="header">Welcome to GeassNetwork</div>
+
+  <div class="links">
+    <a href="#" class="link-btn">Instagram
+      <div class="alt-text" data-text="Eyes on everything."></div>
+    </a>
+    <a href="#" class="link-btn">TikTok
+      <div class="alt-text" data-text="Move in shadows."></div>
+    </a>
+    <a href="#" class="link-btn">Kick
+      <div class="alt-text" data-text="Watch closely."></div>
+    </a>
+    <a href="#" class="link-btn">X
+      <div class="alt-text" data-text="Voices of the new world."></div>
+    </a>
+    <a href="#" class="link-btn">YouTube
+      <div class="alt-text" data-text="See for yourself."></div>
+    </a>
+    <a href="#" class="link-btn">Discord
+      <div class="alt-text" data-text="Join the rebellion."></div>
+    </a>
+  </div>
+</div>
+
+<div class="geass-eye"></div>
+
+<script>
+  // Alt yazıları harf harf ayırma
+  document.querySelectorAll('.alt-text').forEach(el => {
+    const text = el.getAttribute('data-text');
+    el.innerHTML = '';
+    text.split('').forEach(char => {
+      const span = document.createElement('span');
+      span.textContent = char;
+      el.appendChild(span);
+    });
+  });
+
+  // Hover efekti için geass gözü
+  document.querySelectorAll('.link-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      document.querySelector('.geass-eye').classList.add('hover');
+    });
+    btn.addEventListener('mouseleave', () => {
+      document.querySelector('.geass-eye').classList.remove('hover');
+    });
+  });
+</script>
+
+</body>
+</html>
